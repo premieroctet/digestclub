@@ -19,7 +19,7 @@
     "seed": "yarn tsx src/seed.ts"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",
