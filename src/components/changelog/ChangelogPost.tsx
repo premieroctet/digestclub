@@ -1,13 +1,13 @@
-import { Changelog } from 'contentlayer/generated';
 import Image from 'next/image';
 import React from 'react';
+import { Changelog } from '@/components/changelog/changelogs';
 
 interface Props {
   changelog: Changelog;
 }
 
 export default function ChangelogPost({
-  changelog: { title, body, publishedAt, image, slug },
+  changelog: { title, html, publishedAt, image, slug },
 }: Props) {
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -53,7 +53,7 @@ export default function ChangelogPost({
         </h2>
         <div
           className="mt-6 text-sm [&>*]:mb-3 [&>*:last-child]:mb-0"
-          dangerouslySetInnerHTML={{ __html: body.html }}
+          dangerouslySetInnerHTML={{ __html: html }}
         />
       </main>
     </article>

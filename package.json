@@ -48,7 +48,6 @@
     "ai": "^2.2.13",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.4.0",
-    "contentlayer": "^0.3.2",
     "date-fns": "^2.29.3",
     "feed": "^4.2.2",
     "framer-motion": "^10.7.0",
@@ -68,7 +67,6 @@
     "next": "15.5.29",
     "next-auth": "^4.24.15",
     "next-connect": "^1.0.0-next.3",
-    "next-contentlayer": "^0.3.2",
     "nodemailer": "^10.6.3",
     "openai": "^4.10.0",
     "plaiceholder": "^2.5.0",
@@ -88,7 +86,9 @@
     "sharp": "^0.35.6",
     "superjson": "^1.12.2",
     "tsx": "^4.6.2",
-    "url-slug": "^3.0.4"
+    "url-slug": "^3.0.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@headlessui/tailwindcss": "^0.2.2",

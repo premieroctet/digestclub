@@ -1,6 +1,6 @@
 import ChangelogPost from '@/components/changelog/ChangelogPost';
 import { Metadata } from 'next';
-import { allChangelogs, Changelog } from 'contentlayer/generated';
+import { getChangelogs } from '@/components/changelog/changelogs';
 import HomeFooter from '@/components/home/HomeFooter';
 
 export const dynamic = 'force-static';
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Updates() {
+  const changelogs = await getChangelogs();
+
   return (
     <main>
       <div className="w-full bg-white pb-20">
@@ -20,18 +22,11 @@ export default async function Updates() {
             Updates
           </h1>
           <div className="max-w-none grid grid-cols-1 divide-y gap-7">
-            {allChangelogs
-              .sort((a, b) => {
-                if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
-                  return -1;
-                }
-                return 1;
-              })
-              .map((changelog, i) => (
-                <div key={i} className="w-full flex-col mt-2">
-                  <ChangelogPost changelog={changelog as Changelog} />
-                </div>
-              ))}
+            {changelogs.map((changelog) => (
+              <div key={changelog.slug} className="w-full flex-col mt-2">
+                <ChangelogPost changelog={changelog} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

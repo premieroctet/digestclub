@@ -1,5 +1,4 @@
 const { withSentryConfig } = require('@sentry/nextjs/config');
-const { withContentlayer } = require('next-contentlayer');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
@@ -12,15 +11,13 @@ const nextConfig = {
 };
 
 module.exports = withBundleAnalyzer(
-  withContentlayer(
-    withSentryConfig(nextConfig, {
-      org: 'premier-octet-z6',
-      project: 'digestclub',
-      silent: true,
-      widenClientFileUpload: true,
-      webpack: {
-        treeshake: { removeDebugLogging: true },
-      },
-    })
-  )
+  withSentryConfig(nextConfig, {
+    org: 'premier-octet-z6',
+    project: 'digestclub',
+    silent: true,
+    widenClientFileUpload: true,
+    webpack: {
+      treeshake: { removeDebugLogging: true },
+    },
+  })
 );
