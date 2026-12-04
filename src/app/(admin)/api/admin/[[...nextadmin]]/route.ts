@@ -19,4 +19,14 @@ const { run } = createHandler({
   },
 });
 
-export { run as DELETE, run as GET, run as POST };
+const handler = (
+  req: NextRequest,
+  context: { params: Promise<{ nextadmin?: string[] }> }
+) =>
+  run(req, {
+    params: context.params.then(({ nextadmin }) => ({
+      nextadmin: nextadmin ?? [],
+    })),
+  });
+
+export { handler as DELETE, handler as GET, handler as POST };

@@ -22,8 +22,8 @@ interface AnchorProps
 
 // Input/output options
 type Overload = {
-  (props: ButtonProps): JSX.Element;
-  (props: AnchorProps): JSX.Element;
+  (props: ButtonProps): React.JSX.Element;
+  (props: AnchorProps): React.JSX.Element;
 };
 
 const hasHref = (props: ButtonProps | AnchorProps): props is AnchorProps =>

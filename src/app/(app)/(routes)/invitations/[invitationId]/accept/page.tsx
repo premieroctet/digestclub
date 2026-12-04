@@ -4,14 +4,15 @@ import { getCurrentUser } from '@/lib/sessions';
 import { notFound } from 'next/navigation';
 
 interface InvitationPageProps {
-  params: { invitationId: string };
+  params: Promise<{ invitationId: string }>;
 }
 
 export const metadata = {
   title: 'Invitation',
 };
 
-const InvitationPage = async ({ params }: InvitationPageProps) => {
+const InvitationPage = async (props: InvitationPageProps) => {
+  const params = await props.params;
   const { invitationId } = params;
   const user = await getCurrentUser();
 

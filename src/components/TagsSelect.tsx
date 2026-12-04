@@ -100,7 +100,6 @@ export default function TagsSelect({
           value={search}
           className={clsx(isListOpen && 'rounded-b-none')}
           onChange={(e) => {
-            // @ts-expect-error
             setSearch(e.target.value);
           }}
           ref={inputRef}

@@ -1,5 +1,3 @@
-'use server';
-
 import { FEATURE_FLAGS } from '@/core/constants';
 import db from '@/lib/db';
 import { openAiCompletion } from '@/utils/openai';

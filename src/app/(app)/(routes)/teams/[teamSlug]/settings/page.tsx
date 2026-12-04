@@ -5,7 +5,8 @@ import { TeamPageProps } from '../page';
 import { routes } from '@/core/constants';
 import { checkUserTeamBySlug } from '@/services/database/user';
 
-const TeamSettingsPage = async ({ params }: TeamPageProps) => {
+const TeamSettingsPage = async (props: TeamPageProps) => {
+  const params = await props.params;
   const teamSlug = params.teamSlug;
   const user = await getCurrentUser();
   if (!user) {

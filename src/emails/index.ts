@@ -1,4 +1,4 @@
-import { render } from 'mjml-react';
+import { render } from '@faire/mjml-react/utils/render';
 import nodemailer from 'nodemailer';
 import { ReactElement } from 'react';
 

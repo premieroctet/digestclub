@@ -2,7 +2,7 @@
 
 import { useTeam } from '@/contexts/TeamContext';
 import useAddAndRemoveBlockOnDigest from '@/hooks/useAddAndRemoveBlockOnDigest';
-import cn from 'classnames';
+import cn from 'clsx';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { remark } from 'remark';

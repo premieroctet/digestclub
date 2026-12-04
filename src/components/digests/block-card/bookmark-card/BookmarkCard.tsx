@@ -9,7 +9,7 @@ import useAddAndRemoveBlockOnDigest from '@/hooks/useAddAndRemoveBlockOnDigest';
 import EditBookmarkDialog from '../../dialog/EditBookmarkDialog';
 import * as Sentry from '@sentry/nextjs';
 import { CardStyleBlock, CardStyleInline, CardStyleTweet } from './card-style';
-import { incrementLinkView } from '@/services/database/link';
+import incrementLinkView from '@/actions/increment-link-view';
 
 export interface Props {
   block: PublicDigestListProps['digest']['digestBlocks'][number];

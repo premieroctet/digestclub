@@ -16,15 +16,14 @@ export const dynamic = 'force-dynamic';
 
 const PER_PAGE = 10;
 
-const TagsPage = async ({
-  params,
-  searchParams,
-}: {
-  params: {
+const TagsPage = async (props: {
+  params: Promise<{
     slug: string;
-  };
-  searchParams?: { [key: string]: string | undefined };
+  }>;
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
 }) => {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { slug } = params;
 
   const page = Number(searchParams?.page || 1);

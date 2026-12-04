@@ -12,7 +12,8 @@ import { getTeamInvitations } from '@/services/database/invitation';
 import { getTeamSubscriptions } from '@/services/database/subscription';
 import { checkUserTeamBySlug } from '@/services/database/user';
 
-export default async function Page({ params }: TeamPageProps) {
+export default async function Page(props: TeamPageProps) {
+  const params = await props.params;
   const teamSlug = params.teamSlug;
   const user = await getCurrentUser();
   if (!user) {

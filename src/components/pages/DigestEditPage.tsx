@@ -21,11 +21,7 @@ import { BsFillBookmarkFill } from '@react-icons/all-files/bs/BsFillBookmarkFill
 import { AxiosError, AxiosResponse } from 'axios';
 import clsx from 'clsx';
 import { useState } from 'react';
-import {
-  DragDropContext,
-  DropResult,
-  resetServerContext,
-} from 'react-beautiful-dnd';
+import { DragDropContext, DropResult } from '@hello-pangea/dnd';
 import { useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import Button from '../Button';
@@ -65,8 +61,6 @@ export const DigestEditPage = ({
   const { push } = useRouter();
   const { successToast, errorToast } = useCustomToast();
   const [isMoving, setIsMoving] = useState(false);
-
-  resetServerContext();
 
   const {
     register,

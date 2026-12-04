@@ -10,13 +10,12 @@ import { notFound, redirect } from 'next/navigation';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 interface PageProps {
-  params: { teamSlug: string };
-  searchParams?: { [key: string]: string | undefined };
+  params: Promise<{ teamSlug: string }>;
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   try {
     const team = await getTeamBySlug(params.teamSlug);
     const url = generateTeamOGUrl(team?.slug || '');
@@ -58,7 +57,9 @@ export async function generateMetadata({
   }
 }
 
-const PublicTeamPage = async ({ params, searchParams }: PageProps) => {
+const PublicTeamPage = async (props: PageProps) => {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   try {
     const team = await getTeamBySlug(params.teamSlug);
 

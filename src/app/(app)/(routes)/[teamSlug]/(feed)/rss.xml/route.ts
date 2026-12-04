@@ -4,8 +4,9 @@ import { getPublicTeam } from '@/services/database/team';
 
 export async function GET(
   _request: NextRequest,
-  { params: { teamSlug } }: { params: { teamSlug: string } }
+  props: { params: Promise<{ teamSlug: string }> }
 ) {
+  const { teamSlug } = await props.params;
   const team = await getPublicTeam(teamSlug);
   return new NextResponse(rss(team, teamSlug), {
     headers: {

@@ -5,7 +5,7 @@ import {
   Root,
   Trigger,
 } from '@radix-ui/react-popover';
-import { ReactElement, cloneElement, forwardRef } from 'react';
+import { ReactElement, Ref, cloneElement, forwardRef } from 'react';
 import Button from './Button';
 import { getContributor } from './bookmark/BookmarkItem';
 import { TrashIcon } from '@heroicons/react/24/solid';
@@ -18,7 +18,7 @@ interface DeletePopoverProps {
 }
 
 interface IProps {
-  trigger: ReactElement;
+  trigger: ReactElement<{ ref?: Ref<HTMLButtonElement> }>;
 }
 
 export const Popover = forwardRef<HTMLButtonElement, PopoverProps & IProps>(

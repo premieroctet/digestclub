@@ -16,7 +16,7 @@ const AppPage = async () => {
   if (!session) {
     return redirect(routes.LOGIN);
   }
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   const defaultTeam = cookieStore.get(COOKIES.DEFAULT_TEAM)?.value;
   if (!defaultTeam) {

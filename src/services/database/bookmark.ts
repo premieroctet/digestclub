@@ -1,4 +1,3 @@
-'use server';
 import { extractMetadata } from '@/utils/bookmark';
 import { isLinkValid } from '@/utils/link';
 import { getPlaiceholder } from 'plaiceholder';

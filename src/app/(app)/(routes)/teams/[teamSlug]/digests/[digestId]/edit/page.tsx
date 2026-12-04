@@ -8,11 +8,13 @@ import { checkUserTeamBySlug } from '@/services/database/user';
 import { redirect } from 'next/navigation';
 
 export interface TeamPageProps {
-  params: { teamSlug: string; digestId: string };
-  searchParams?: { [key: string]: string | undefined };
+  params: Promise<{ teamSlug: string; digestId: string }>;
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
 }
 
-const page = async ({ params, searchParams }: TeamPageProps) => {
+const page = async (props: TeamPageProps) => {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const user = await getCurrentUserOrRedirect();
   const team = await checkUserTeamBySlug(params.teamSlug, user.id);
 
