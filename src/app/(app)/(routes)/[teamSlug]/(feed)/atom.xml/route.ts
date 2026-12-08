@@ -7,6 +7,9 @@ export async function GET(
   { params: { teamSlug } }: { params: { teamSlug: string } }
 ) {
   const team = await getPublicTeam(teamSlug);
+  if (!team) {
+    return new NextResponse(null, { status: 404 });
+  }
   return new NextResponse(atom(team, teamSlug), {
     headers: {
       'content-type': 'application/atom+xml; charset=utf-8',
