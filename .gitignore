@@ -45,6 +45,3 @@ next.config.original.js
 
 # Sentry Auth Token
 .sentryclirc
-
-#Content Layer
-.contentlayer
