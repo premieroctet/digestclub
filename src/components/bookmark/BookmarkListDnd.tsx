@@ -1,7 +1,7 @@
 import { getDigest } from '@/services/database/digest';
 import { TeamLinks } from '@/services/database/link';
 import { getTeamBySlug } from '@/services/database/team';
-import { Draggable, Droppable } from 'react-beautiful-dnd';
+import { Draggable, Droppable } from '@hello-pangea/dnd';
 import { BookmarkItem } from './BookmarkItem';
 
 export type BookmarkListDndProps = {

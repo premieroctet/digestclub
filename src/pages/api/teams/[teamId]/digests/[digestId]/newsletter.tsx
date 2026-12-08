@@ -5,7 +5,7 @@ import { NextApiResponse } from 'next';
 import { createRouter } from 'next-connect';
 import * as SibApiV3Sdk from '@sendinblue/client';
 import db from '@/lib/db';
-import { render } from 'mjml-react';
+import { render } from '@faire/mjml-react/utils/render';
 import NewsletterEmail from '@/emails/templates/NewsletterEmail';
 import { getEnvHost } from '@/lib/server';
 

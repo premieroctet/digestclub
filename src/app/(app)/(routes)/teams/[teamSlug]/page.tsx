@@ -8,13 +8,14 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 export interface TeamPageProps {
-  params: { teamSlug: string };
-  searchParams?: { [key: string]: string | undefined };
+  params: Promise<{ teamSlug: string }>;
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
 }
 
-export async function generateMetadata({
-  params,
-}: TeamPageProps): Promise<Metadata> {
+export async function generateMetadata(
+  props: TeamPageProps
+): Promise<Metadata> {
+  const params = await props.params;
   const team = await db.team.findFirst({
     select: { name: true },
     where: {
@@ -25,7 +26,9 @@ export async function generateMetadata({
   return { title: `Team ${team.name}` };
 }
 
-const TeamPage = async ({ params, searchParams }: TeamPageProps) => {
+const TeamPage = async (props: TeamPageProps) => {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const user = await getCurrentUserOrRedirect();
   const team = await checkUserTeamBySlug(params.teamSlug, user.id);
   if (!team) {

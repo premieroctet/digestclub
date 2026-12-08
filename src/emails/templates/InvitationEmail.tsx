@@ -7,7 +7,7 @@ import {
   MjmlWrapper,
   MjmlImage,
   MjmlButton,
-} from 'mjml-react';
+} from '@faire/mjml-react';
 
 const InvitationEmail = ({
   url,
@@ -26,12 +26,12 @@ const InvitationEmail = ({
               align="center"
               src="https://digest.club/og-cover.png"
             />
-            <MjmlText fontWeight={800} fontSize={20} align="center">
+            <MjmlText fontWeight="800" fontSize={20} align="center">
               You have been invited to join the {teamName} team!
             </MjmlText>
             <MjmlButton
               href={url}
-              fontWeight={800}
+              fontWeight="800"
               fontSize={16}
               align="center"
               backgroundColor="#B5FFD9"

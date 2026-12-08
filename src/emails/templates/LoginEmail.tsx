@@ -7,9 +7,9 @@ import {
   MjmlSection,
   MjmlText,
   MjmlWrapper,
-} from 'mjml-react';
+} from '@faire/mjml-react';
 
-const LoginEmail = ({ url }: { url: string }): JSX.Element => (
+const LoginEmail = ({ url }: { url: string }): React.JSX.Element => (
   <Mjml>
     <MjmlBody width={500}>
       <MjmlWrapper>
@@ -20,7 +20,7 @@ const LoginEmail = ({ url }: { url: string }): JSX.Element => (
               align="center"
               src="https://digest.club/og-cover.png"
             />
-            <MjmlText fontWeight={800} fontSize={20} align="center">
+            <MjmlText fontWeight="800" fontSize={20} align="center">
               Your Digest.club Link
             </MjmlText>
             <MjmlText fontSize={16}>
@@ -30,7 +30,7 @@ const LoginEmail = ({ url }: { url: string }): JSX.Element => (
             <>
               <MjmlButton
                 href={url}
-                fontWeight={800}
+                fontWeight="800"
                 fontSize={16}
                 align="center"
                 backgroundColor="#B5FFD9"

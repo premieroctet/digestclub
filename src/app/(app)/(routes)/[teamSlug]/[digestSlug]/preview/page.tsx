@@ -8,10 +8,11 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 interface PageProps {
-  params: { teamSlug: string; digestSlug: string };
+  params: Promise<{ teamSlug: string; digestSlug: string }>;
 }
 
-const PreviewDigestPage = async ({ params }: PageProps) => {
+const PreviewDigestPage = async (props: PageProps) => {
+  const params = await props.params;
   const session = await getSession();
   const teams = await getUserTeams(session?.user.id);
 

@@ -1,5 +1,5 @@
 'use client';
-import { Draggable } from 'react-beautiful-dnd';
+import { Draggable } from '@hello-pangea/dnd';
 import Droppable from '../Droppable';
 import NoContent from '../layout/NoContent';
 import { BsFillBookmarkFill } from '@react-icons/all-files/bs/BsFillBookmarkFill';

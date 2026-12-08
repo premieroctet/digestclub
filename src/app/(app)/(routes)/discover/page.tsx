@@ -7,13 +7,14 @@ import { getAllTags, getPopularTags } from '@/services/database/tag';
 import { getRecentTeams } from '@/services/database/team';
 
 export interface TeamPageProps {
-  params: { teamSlug: string };
-  searchParams?: { [key: string]: string | undefined };
+  params: Promise<{ teamSlug: string }>;
+  searchParams?: Promise<{ [key: string]: string | undefined }>;
 }
 
 const PER_PAGE = 10;
 
-const DiscoverPage = async ({ searchParams }: TeamPageProps) => {
+const DiscoverPage = async (props: TeamPageProps) => {
+  const searchParams = await props.searchParams;
   const page = Number(searchParams?.page || 1);
 
   const recentTeams = await getRecentTeams();

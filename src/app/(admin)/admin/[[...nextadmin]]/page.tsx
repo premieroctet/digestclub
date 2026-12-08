@@ -8,12 +8,14 @@ import {
 import client from '@/lib/db';
 import { authOptions } from '@/pages/api/auth/[...nextauth]';
 import { options } from '@/utils/nextadmin';
-import { NextAdmin, PageProps } from '@premieroctet/next-admin';
+import { NextAdmin, PromisePageProps } from '@premieroctet/next-admin';
 import { getNextAdminProps } from '@premieroctet/next-admin/appRouter';
 import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
 
-export default async function AdminPage({ params, searchParams }: PageProps) {
+export default async function AdminPage(pageProps: PromisePageProps) {
+  const searchParams = await pageProps.searchParams;
+  const params = await pageProps.params;
   const session = await getServerSession(authOptions);
   const isAdmin = session?.user?.role === 'SUPERADMIN';
 
@@ -27,7 +29,7 @@ export default async function AdminPage({ params, searchParams }: PageProps) {
     params: params.nextadmin as string[],
     searchParams,
     options,
-    prisma: client
+    prisma: client,
   });
 
   const dashboardProps: DashboardProps | undefined = !params.nextadmin

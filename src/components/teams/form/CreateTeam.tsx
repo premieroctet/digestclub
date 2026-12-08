@@ -43,9 +43,9 @@ export default function CreateTeam() {
     },
   });
 
-  function handleSubmit(e: FormEvent<Form>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const teamName = e.currentTarget.elements.team.value;
+    const teamName = (e.currentTarget as Form).elements.team.value;
     if (teamName.trim().length === 0) {
       errorToast('Team name cannot be empty');
       return;

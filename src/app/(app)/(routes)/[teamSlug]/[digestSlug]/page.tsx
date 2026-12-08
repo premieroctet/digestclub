@@ -9,12 +9,11 @@ import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
 interface PageProps {
-  params: { teamSlug: string; digestSlug: string };
+  params: Promise<{ teamSlug: string; digestSlug: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   try {
     const digest = await getPublicDigest(params.digestSlug, params.teamSlug);
     const url = generateDigestOGUrl(params.digestSlug);
@@ -48,7 +47,8 @@ export async function generateMetadata({
   }
 }
 
-const PublicDigestPage = async ({ params }: PageProps) => {
+const PublicDigestPage = async (props: PageProps) => {
+  const params = await props.params;
   const digest = await getPublicDigest(params.digestSlug, params.teamSlug);
 
   if (!digest) {

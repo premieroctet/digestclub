@@ -13,7 +13,7 @@ import {
   MjmlSection,
   MjmlText,
   MjmlWrapper,
-} from 'mjml-react';
+} from '@faire/mjml-react';
 import React from 'react';
 import { remark } from 'remark';
 import html from 'remark-html';
@@ -25,7 +25,7 @@ const Bookmark = ({
 }: {
   bookmark: NewsletterBookmark;
   primaryColor: string;
-}): JSX.Element => {
+}): React.JSX.Element => {
   let isBlock = !!image && style == 'BLOCK';
 
   return (
@@ -33,7 +33,7 @@ const Bookmark = ({
       {title && (
         <MjmlColumn width="100%">
           <MjmlText
-            fontWeight={600}
+            fontWeight="600"
             fontSize={17}
             align="left"
             paddingBottom={5}
@@ -76,7 +76,7 @@ const Bookmark = ({
         {description && (
           <MjmlText
             fontSize={16}
-            fontWeight={400}
+            fontWeight="400"
             lineHeight="24px"
             color={theme.colors.lightGray}
           >
@@ -96,7 +96,7 @@ const Raw = ({ html }: { html: string }) => {
   });
 };
 
-const Text = ({ block: { text } }: { block: NewsletterText }): JSX.Element => {
+const Text = ({ block: { text } }: { block: NewsletterText }): React.JSX.Element => {
   const htmlContent = remark().use(html).processSync(text);
   return (
     <MjmlSection
@@ -148,12 +148,12 @@ const NewsletterEmail = ({
   blocks?: NewsletterBlock[];
   team: { name: string; slug: string; id: string; color: string | null };
   hostUrl: string;
-}): JSX.Element => {
+}): React.JSX.Element => {
   const primaryColor = team.color || theme.colors.primary;
   return (
     <Mjml>
       <MjmlHead>
-        <MjmlBreakpoint width={481} />
+        <MjmlBreakpoint width="481px" />
         <MjmlAttributes>
           <MjmlAll padding={'5px'} fontFamily={theme.fontFamily.bodyPrimary} />
         </MjmlAttributes>
@@ -163,7 +163,7 @@ const NewsletterEmail = ({
           <MjmlSection>
             <MjmlColumn width="100%">
               <MjmlText
-                fontWeight={800}
+                fontWeight="800"
                 fontSize={34}
                 align="left"
                 paddingBottom={16}
@@ -175,7 +175,7 @@ const NewsletterEmail = ({
 
               <MjmlText
                 fontSize={18}
-                fontWeight={400}
+                fontWeight="400"
                 lineHeight="24px"
                 fontFamily={theme.fontFamily.bodyPrimary}
                 color={theme.colors.darkGray}
@@ -213,7 +213,7 @@ const NewsletterEmail = ({
             <MjmlColumn width={'100%'}>
               <MjmlText
                 fontSize={16}
-                fontWeight={400}
+                fontWeight="400"
                 lineHeight="20px"
                 paddingTop={16}
                 fontFamily={theme.fontFamily.bodyPrimary}

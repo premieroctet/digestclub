@@ -14,11 +14,7 @@ import { DigestBlock, DigestBlockType } from '@prisma/client';
 import { AxiosError, AxiosResponse } from 'axios';
 import clsx from 'clsx';
 import { useState } from 'react';
-import {
-  DragDropContext,
-  DropResult,
-  resetServerContext,
-} from 'react-beautiful-dnd';
+import { DragDropContext, DropResult } from '@hello-pangea/dnd';
 import { useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import Button from '../../Button';
@@ -47,8 +43,6 @@ export const TemplateEdit = ({ template, team }: Props) => {
   const { push } = useRouter();
   const { successToast, errorToast } = useCustomToast();
   const [isMoving, setIsMoving] = useState(false);
-
-  resetServerContext();
 
   const {
     register,
